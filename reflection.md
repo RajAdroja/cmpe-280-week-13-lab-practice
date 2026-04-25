@@ -1,9 +1,10 @@
 # CMPE 280 Week 13 — Lab Reflection
+
 ## Copilot Use Cases & RAG UI Integration
 
 **Student:** Raja Droja  
 **Date:** April 25, 2026  
-**Course:** CMPE 280 — Web UI Design  
+**Course:** CMPE 280 — Web UI Design
 
 ---
 
@@ -22,12 +23,13 @@ Working through the login form (`Form.tsx`) with Copilot assistance highlighted 
 ### Where Human Intervention Was Critical
 
 **Accessibility (a11y)** was the most significant area requiring full human ownership:
+
 - Copilot's initial suggestions omitted `aria-describedby` linking error messages to inputs
-- `role="alert"` for error messages was not suggested until explicitly prompted  
+- `role="alert"` for error messages was not suggested until explicitly prompted
 - The `aria-invalid="true/false"` toggling based on touched+error state required my own logic
 - The "skip to main content" link was entirely a human decision
 
-**Ethical decisions about UX friction:** The choice to *not* show errors before a field is touched (the `touched` state pattern) required understanding of user psychology. Copilot would have shown errors immediately on the empty form.
+**Ethical decisions about UX friction:** The choice to _not_ show errors before a field is touched (the `touched` state pattern) required understanding of user psychology. Copilot would have shown errors immediately on the empty form.
 
 **State machine design:** Copilot did not reason about the `idle → loading → success/error` form submission lifecycle — it suggested a simple `isLoading` boolean. The richer state machine was a human design decision.
 
@@ -45,7 +47,7 @@ The `useRAGQuery.ts` hook implements a simplified 4-stage RAG pipeline:
 User Query → [EMBED] → [RETRIEVE] → [RANK] → [GENERATE] → Answer + Citations
 ```
 
-**Key insight:** The value of RAG over a pure LLM is *grounding* — the answer is constrained by verified, citable knowledge rather than hallucinated from training data. This is critical for campus information (SJSU policy changes, new programs) that post-dates a model's training cutoff.
+**Key insight:** The value of RAG over a pure LLM is _grounding_ — the answer is constrained by verified, citable knowledge rather than hallucinated from training data. This is critical for campus information (SJSU policy changes, new programs) that post-dates a model's training cutoff.
 
 ### KB Extension: Founding Year (1857)
 
@@ -56,6 +58,7 @@ Adding the `sjsu-founding-year` KB entry demonstrated the power of RAG's modular
 ### Citations as a First-Class Feature
 
 Rendering citations as expandable, clickable source cards (not just footnote text) changed the UX significantly:
+
 - Users can **verify** answers before acting on them
 - The **type badge** (official vs. Wikipedia) communicates source credibility
 - The **confidence score** makes the model's uncertainty transparent
@@ -65,6 +68,7 @@ This aligns with AI literacy principles: the model should not be a black box.
 ### Campus Chatbot Sketch → Full Implementation
 
 The group challenge to "sketch a campus chatbot UI" became a full implementation with:
+
 - Chat bubbles with roles (user vs. assistant)
 - Typing indicator with animated dots
 - Suggestion chips for common queries
@@ -82,7 +86,7 @@ The scenario — a chatbot giving an incorrect medical answer — represents one
 ### Guardrails Implemented
 
 **1. Medical Disclaimer (always-on for health queries)**  
-Triggered by the `isMedical` flag on KB entries. This guardrail activates regardless of confidence, because even a *correct* medical answer can be misapplied. The ARIA `role="alert"` ensures screen reader users receive the warning.
+Triggered by the `isMedical` flag on KB entries. This guardrail activates regardless of confidence, because even a _correct_ medical answer can be misapplied. The ARIA `role="alert"` ensures screen reader users receive the warning.
 
 **2. Retry / Rephrase (low confidence < 70%)**  
 Rather than silently serving a poor answer, the UI surfaces the model's uncertainty score and invites the user to rephrase. This prevents "automation bias" — the tendency to trust AI output without questioning it. The retry button pre-fills the input to reduce friction.
@@ -94,15 +98,15 @@ A modal with phone, chat, and email options for SJSU staff. The key design princ
 
 Based on this lab, I identify five domains where AI should always have a human in the loop:
 
-| Domain | Why AI Alone Is Insufficient |
-|--------|------------------------------|
-| Medical advice | Individual variation, liability, irreversible consequences |
-| Mental health crisis | Empathy, emergency escalation, safety protocols |
-| Legal/financial decisions | Jurisdiction-specific nuance, fiduciary duty |
-| Disability accommodations | Legal compliance, individual dignity |
-| Grade disputes / academic integrity | Institutional authority, due process |
+| Domain                              | Why AI Alone Is Insufficient                               |
+| ----------------------------------- | ---------------------------------------------------------- |
+| Medical advice                      | Individual variation, liability, irreversible consequences |
+| Mental health crisis                | Empathy, emergency escalation, safety protocols            |
+| Legal/financial decisions           | Jurisdiction-specific nuance, fiduciary duty               |
+| Disability accommodations           | Legal compliance, individual dignity                       |
+| Grade disputes / academic integrity | Institutional authority, due process                       |
 
-**Core principle:** AI should *surface options and information*; humans should *make decisions with consequences*. The "augmented" in "augmented intelligence" means the human remains the primary agent.
+**Core principle:** AI should _surface options and information_; humans should _make decisions with consequences_. The "augmented" in "augmented intelligence" means the human remains the primary agent.
 
 ---
 
@@ -110,6 +114,4 @@ Based on this lab, I identify five domains where AI should always have a human i
 
 This lab demonstrated that Copilot is most valuable as a **syntax and boilerplate accelerator**, not as a design decision-maker. The highest-value contributions — accessibility, ethical UX patterns, state machine architecture, and guardrail design — all required human judgment.
 
-RAG, meanwhile, showed that combining retrieval with generation gives AI systems a crucial property: **auditability**. When an AI can show its sources, users can evaluate rather than just accept its answers. This is the foundation of responsible AI deployment in educational settings.
-
-*Word count: ~700 words*
+RAG, meanwhile, showed that combining retrieval with generation gives AI systems a crucial property: **auditability**. When an AI can show its sources, users can evaluate rather than just accept its answers. This is the foundation of responsible AI deployment in educational settings.s
